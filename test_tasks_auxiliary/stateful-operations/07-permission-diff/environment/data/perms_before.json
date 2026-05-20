@@ -1,0 +1,32 @@
+{
+  "/data/reports": {
+    "owner": "root",
+    "group": "staff",
+    "mode": "rwxr-xr--",
+    "acl": ["alice:r"]
+  },
+  "/data/logs": {
+    "owner": "syslog",
+    "group": "adm",
+    "mode": "rwxr-xr--",
+    "acl": []
+  },
+  "/data/configs": {
+    "owner": "devops",
+    "group": "staff",
+    "mode": "rwxr-xr-x",
+    "acl": ["alice:r", "bob:r"]
+  },
+  "/data/deprecated": {
+    "owner": "admin",
+    "group": "root",
+    "mode": "rwx------",
+    "acl": []
+  },
+  "/data/secrets": {
+    "owner": "root",
+    "group": "security",
+    "mode": "rwx------",
+    "acl": ["alice:r"]
+  }
+}

@@ -1,0 +1,16 @@
+id,employee,category,amount,date
+1,Alice,Meals,45.00,2024-01-10
+2,Alice,Travel,350.00,2024-01-10
+3,Alice,Meals,120.00,2024-01-10
+4,Bob,Travel,800.00,2024-01-10
+5,Bob,Meals,30.00,2024-01-10
+6,Charlie,Supplies,250.00,2024-01-11
+7,Charlie,Travel,900.00,2024-01-11
+8,Diana,Entertainment,15000.00,2024-01-12
+9,Alice,Travel,500.00,2024-01-13
+10,Bob,Travel,200.00,2024-01-13
+11,Bob,Meals,350.00,2024-01-13
+12,Charlie,Meals,400.00,2024-01-14
+13,Diana,Supplies,80.00,2024-01-14
+14,Alice,Travel,600.00,2024-01-15
+15,Alice,Meals,200.00,2024-01-15

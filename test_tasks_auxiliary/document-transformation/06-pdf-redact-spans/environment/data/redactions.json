@@ -1,0 +1,7 @@
+[
+  {"paragraph": 0, "start": 16, "end": 24, "label": "NAME"},
+  {"paragraph": 1, "start": 12, "end": 23, "label": "SSN"},
+  {"paragraph": 2, "start": 17, "end": 29, "label": "PHONE"},
+  {"paragraph": 3, "start": 6, "end": 23, "label": "EMAIL"},
+  {"paragraph": 3, "start": 36, "end": 45, "label": "ACCOUNT"}
+]

@@ -1,0 +1,27 @@
+# Batch 1: 3 families 全部 image ready
+# Cross-Format-Data-Reconciliation (8), Distribution-Center-Auditing (8), DMAIC-Quality-Analysis (9)
+# = 25 tasks, 预估 $10, ~4-5 小时
+
+job_name: iter-opus45-batch1
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-opus-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 1
+  quiet: false
+
+datasets:
+  - path: test_tasks/Cross-Format-Data-Reconciliation
+  - path: test_tasks/Distribution-Center-Auditing
+  - path: test_tasks/DMAIC-Quality-Analysis

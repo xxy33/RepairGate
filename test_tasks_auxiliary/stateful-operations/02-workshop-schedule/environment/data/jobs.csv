@@ -1,0 +1,11 @@
+job_id,machine_type,duration_hours
+job01,lathe,2.5
+job02,mill,1.0
+job03,lathe,3.0
+job04,lathe,2.0
+job05,mill,4.5
+job06,mill,2.0
+job07,lathe,1.5
+job08,welder,3.0
+job09,welder,2.5
+job10,lathe,4.0

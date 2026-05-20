@@ -1,0 +1,111 @@
+# veRL GRPO training config for RepairGate (Phase 3).
+#
+# Trains a LoRA-adapted Qwen3.5-9B (loaded from SFT ckpt) to jointly:
+#   - produce structured edit action sequences (repair head)
+#   - produce gate decisions (apply/abstain/request_repair)
+#
+# Entry point:
+#   export REPAIRGATE_WORKSPACE=/path/to/your/gpu/workspace
+#   cd $REPAIRGATE_WORKSPACE/verl
+#   bash scripts/gpu_phase3_grpo.sh  (wrapper in this repo)
+#
+# Prereq:
+#   - SFT ckpt at ${REPAIRGATE_WORKSPACE:-/workspace}/output/sft_qwen35_9b/
+#   - data/repair_dataset.jsonl + data/cf_table.jsonl built
+#   - veRL cloned and installed
+#
+# Compute target: 2-4 A100/H100 80G. Wall: 3-5 days.
+
+# ===== Algorithm =====
+algorithm: grpo
+
+# ===== Model =====
+actor_rollout_ref:
+  model:
+    path: ${REPAIRGATE_WORKSPACE:-/workspace}/output/sft_qwen35_9b          # SFT ckpt as init
+    trust_remote_code: true
+    use_remove_padding: true
+    lora_rank: 32
+    lora_alpha: 64
+    lora_target: all
+  actor:
+    strategy: fsdp2
+    fsdp_config:
+      param_offload: false
+      optimizer_offload: false
+    ppo_mini_batch_size: 64                       # gradient update batch
+    ppo_micro_batch_size_per_gpu: 4
+    clip_ratio_low: 0.2
+    clip_ratio_high: 0.28
+    kl_loss_coef: 0.01                             # KL anchor to SFT
+    kl_loss_type: low_var_kl
+    entropy_coeff: 0.001
+    optim:
+      lr: 5.0e-6                                   # lower than SFT (fine-tune)
+      lr_warmup_steps: 100
+      lr_warmup_steps_ratio: 0.0
+      warmup_style: constant
+      weight_decay: 0.0
+  rollout:
+    name: vllm
+    temperature: 0.9
+    top_p: 0.95
+    n: 8                                            # G=8 rollouts per prompt (GRPO group size)
+    gpu_memory_utilization: 0.6
+    max_new_tokens: 2048
+    response_length: 2048
+    prompt_length: 8192
+    # vLLM-side throughput
+    tensor_model_parallel_size: 1
+    enable_chunked_prefill: true
+
+  ref:
+    strategy: fsdp2
+    # Reference model is the SFT ckpt (same as actor init). KL anchor to this.
+
+# ===== Data =====
+data:
+  train_files:
+    - ${REPAIRGATE_WORKSPACE:-/workspace}/data/grpo_prompts_train.jsonl    # generated from repair_dataset by script
+  val_files:
+    - ${REPAIRGATE_WORKSPACE:-/workspace}/data/grpo_prompts_val.jsonl
+  prompt_key: prompt
+  # Each example: {prompt: "<repair_or_gate_prompt>", skill_id, task_key, true_gate}
+  # Our custom reward fn reads {skill_id, task_key, true_gate} from example dict.
+  max_prompt_length: 8192
+  max_response_length: 2048
+  train_batch_size: 32                             # # prompts per rollout batch
+  val_batch_size: 16
+
+# ===== Reward =====
+reward_model:
+  reward_manager: custom
+  custom_reward_function:
+    # Our reward module entry point (must be importable in veRL's python env)
+    module: libs.repairgate.grpo_reward
+    name: compute_grpo_reward
+  # Config path — read at init by our reward fn
+  extra_kwargs:
+    cf_table_path: ${REPAIRGATE_WORKSPACE:-/workspace}/data/cf_table.jsonl
+    alpha_length: 0.05
+    beta_overlap: 0.10
+    gamma_gate: 0.5
+
+# ===== Training schedule =====
+trainer:
+  project_name: repairgate-grpo
+  experiment_name: repairgate-qwen35-9b-v1
+  save_freq: 200
+  val_freq: 200
+  test_freq: 1000
+  total_epochs: 1
+  total_training_steps: 2000                       # hard cap
+  critic_warmup: 0                                 # no critic (GRPO uses group baseline)
+  default_local_dir: ${REPAIRGATE_WORKSPACE:-/workspace}/output/grpo_qwen35_9b
+  n_gpus_per_node: 4
+  nnodes: 1
+
+# ===== Misc =====
+logging:
+  report_to: [wandb, tensorboard]
+  log_dir: ${REPAIRGATE_WORKSPACE:-/workspace}/output/grpo_qwen35_9b/logs

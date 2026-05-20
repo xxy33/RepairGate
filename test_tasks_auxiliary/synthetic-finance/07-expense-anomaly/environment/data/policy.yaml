@@ -1,0 +1,13 @@
+categories:
+  Travel:
+    max_amount: 500.0
+    daily_limit: 600.0
+    ratio_threshold: 3.0
+  Meals:
+    max_amount: 300.0
+    daily_limit: 400.0
+    ratio_threshold: 4.0
+  Supplies:
+    max_amount: 500.0
+    daily_limit: 1000.0
+    ratio_threshold: 5.0

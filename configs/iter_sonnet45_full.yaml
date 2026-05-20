@@ -1,0 +1,47 @@
+# Weak Student Run: Claude Sonnet 4.5 via Anthropic direct
+# 替代之前失败的 qwen3-coder + gpt-4o-mini (CLI 端点都硬编码 OpenAI/DashScope, 无法走 dmxapi)
+# Sonnet 4.5 经 Claude Code CLI + Anthropic API 100% 验证可用
+#
+# SkillFlow 论文: Opus 4.6 iter=71.08% vs Sonnet 4.5 iter=55.42%, 我们 Opus 4.5 iter=49.4%
+# Sonnet 4.5 比 Opus 4.5 弱一点点, 提供 diverse broken skills
+
+job_name: iter-sonnet45-full
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-sonnet-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 3
+  quiet: false
+
+datasets:
+  - path: test_tasks/Compensation-Scenario-Modeling
+  - path: test_tasks/Cross-Format-Data-Reconciliation
+  - path: test_tasks/DMAIC-Quality-Analysis
+  - path: test_tasks/Distribution-Center-Auditing
+  - path: test_tasks/Document-Fraud-Detection
+  - path: test_tasks/Embedded-Data-Repair
+  - path: test_tasks/Financial-Statement-Rolling
+  - path: test_tasks/HWPX-Document-Automation
+  - path: test_tasks/Healthcare-Cost-Benefit-Analysis
+  - path: test_tasks/Industry-Correlation-Analysis
+  - path: test_tasks/Inventory-&-Finance-Integration
+  - path: test_tasks/Medical-Data-Standardization
+  - path: test_tasks/OCR-Data-Extraction
+  - path: test_tasks/Operational-Recovery-Planning
+  - path: test_tasks/PPT-Formatting-Optimization
+  - path: test_tasks/Production-Capacity-Planning
+  - path: test_tasks/SEC-13F-Financial-Analysis
+  - path: test_tasks/Sales-Pivot-Analysis
+  - path: test_tasks/Supply-Chain-Replenishment
+  - path: test_tasks/Weighted-Risk-Assessment

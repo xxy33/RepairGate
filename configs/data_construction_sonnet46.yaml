@@ -1,0 +1,49 @@
+# Data construction pipeline (Sonnet 4.6 teacher).
+# Phase 1 (auxiliary corpus) -> Phase 7 (GRPO pool).
+
+teacher_model: claude-sonnet-4-6
+anthropic_api_key_env: ANTHROPIC_API_KEY
+
+paths:
+  # Phase 1: where the generated auxiliary corpus tasks go.
+  auxiliary_corpus_root: test_tasks_auxiliary
+
+  # Phase 2: pilot job outputs (SkillFlow's jobs/ directory, absolute path).
+  pilot_job_root: /Users/xiaoyu/Documents/github/SkillFlow/jobs/pilot-sonnet46
+  pilot_vanilla_root: vanilla-sonnet46  # sibling of pilot-sonnet46
+
+  # Phase 3-7: final SFT + GRPO artifacts.
+  data_root: data/sft_sonnet46
+  cf_table: data/sft_sonnet46/cf_table.jsonl
+  defect_pairs: data/sft_sonnet46/defect_pairs.jsonl
+  gate_items: data/sft_sonnet46/gate_items.jsonl
+  repair_items: data/sft_sonnet46/repair_items.jsonl
+  sft_train: data/sft_sonnet46/sft_train.jsonl
+  sft_val: data/sft_sonnet46/sft_val.jsonl
+  grpo_pool: data/sft_sonnet46/grpo_pool.jsonl
+
+# Phase 4: historical SkillFlow logs to mine for defect pairs.
+defect_injection:
+  jobs_root: ../SkillFlow/jobs
+  source_run: iter-opus45-batch2
+
+# Phase 5: target gate-item distribution per paper Appendix E.4.
+sft_corpus:
+  gate_count_total: 500
+  gate_apply_frac: 0.32
+  gate_abstain_frac: 0.38
+  gate_repair_frac: 0.30
+
+  repair_count_total: 500
+  repair_d1: 125
+  repair_d2: 125
+  repair_d3: 125
+  repair_mixed: 75
+  repair_edge: 50
+
+  val_frac: 0.10
+
+# Phase 7: GRPO pool size and disjointness rule.
+grpo:
+  pool_size: 500
+  group_size: 8

@@ -1,0 +1,8 @@
+price,quantity,score,label
+"10.5","3","8.5","apple"
+25.0,"N/A","6.5","banana"
+"--","42","--","cherry"
+"45","15","9.0","none"
+"5.5","10","none","--"
+"none","N/A","N/A","N/A"
+"N/A","","",""

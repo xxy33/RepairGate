@@ -1,0 +1,8 @@
+step,from_state,to_state
+1,start,processing
+2,processing,processing
+3,processing,completed
+4,completed,reviewing
+5,reviewing,limbo
+6,completed,failed
+7,failed,start

@@ -1,0 +1,8 @@
+{
+  "first_name": "Alice",
+  "last_name": "Smith",
+  "email": "alice@example.com",
+  "phone": "555-1234",
+  "date_of_birth": "1990-06-15",
+  "city": "Springfield"
+}

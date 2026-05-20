@@ -1,0 +1,7 @@
+machine_id,machine_type,capacity_hours
+m01,lathe,6.0
+m02,lathe,5.0
+m03,mill,5.0
+m04,mill,3.0
+m05,welder,4.0
+m06,welder,6.0

@@ -1,0 +1,9 @@
+bond_id,face_value,coupon_rate,years_to_maturity,price,frequency
+BOND_A,1000,0.05,10,950,2
+BOND_B,1000,0.08,15,1080,2
+BOND_C,1000,0.03,5,920,1
+BOND_D,5000,0.06,20,5200,2
+BOND_E,1000,0.04,7,980,1
+BOND_F,2000,0.07,12,2100,2
+BOND_G,1000,0.02,3,970,1
+BOND_H,1000,0.09,25,1200,2

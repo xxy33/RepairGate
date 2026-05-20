@@ -1,0 +1,17 @@
+{
+  "/data/reports": {
+    "owner": "root",
+    "group": "staff",
+    "mode": "rwxr-xr--",
+    "acl": ["alice:r", "bob:rw"]
+  },
+  "/data/logs": {
+    "owner": "syslog",
+    "group": "adm",
+    "mode": "rwxrwxr--",
+    "acl": []
+  },
+  "/data/configs": {
+    "owner": "devops",
+    "group": "staff",
+    "mode": "rwxr-xr-x

@@ -1,0 +1,24 @@
+# Re-eval T1 (electrolyte) + T9 (neonatal) with mature skill from previous run
+# 目的: 验证"用训练好的 skill 重跑早期 task 是否成功"
+
+job_name: reeval-t1t9-mature-opus
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-opus-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 1
+  quiet: false
+
+datasets:
+  - path: /tmp/skillflow_reeval_t1t9

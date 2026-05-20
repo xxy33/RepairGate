@@ -1,0 +1,8 @@
+account_id,ticker,quantity,purchase_price,margin_ratio
+A001,AAPL,200,150,0.5
+A001,GOOG,50,2800,0.6
+A002,TSLA,100,900,0.8
+A003,MSFT,300,250,0.3
+A004,NFLX,50,500,0.9
+A004,AMYN,10,3200,0.85
+A005,AAPL,150,130,0.2

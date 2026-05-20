@@ -1,0 +1,17 @@
+{"job_id": "job_A", "attempt": 1, "status": "failed", "timestamp": "2024-01-15T09:00:00"}
+{"job_id": "job_A", "attempt": 2, "status": "failed", "timestamp": "2024-01-15T09:30:00"}
+{"job_id": "job_A", "attempt": 3, "status": "failed", "timestamp": "2024-01-15T10:00:00"}
+{"job_id": "job_B", "attempt": 1, "status": "failed", "timestamp": "2024-01-15T08:00:00"}
+{"job_id": "job_B", "attempt": 2, "status": "success", "timestamp": "2024-01-15T08:30:00"}
+{
+"job_id": "job_C", "attempt": 1, "status": "failed", "timestamp": "2024-01-15T12:00:00"
+}
+{"job_id": "job_D", "attempt": 1, "status": "success", "timestamp": "2024-01-15T07:00:00"}
+{
+"job_id": "job_E", "attempt": 1, "status": "failed", "timestamp": "2024-01-15T13:00:00"
+}
+{"job_id": "job_E", "attempt": 2, "status": "failed", "timestamp": "2024-01-15T13:30:00"}
+{"job_id": "job_F", "attempt": 1, "status": "failed", "timestamp": "2024-01-15T06:00:00"}
+{"job_id": "job_F", "attempt": 2, "status": "failed", "timestamp": "2024-01-15T06:30:00"}
+{"job_id": "job_F", "attempt": 3, "status": "failed", "timestamp": "2024-01-15T07:00:00"}
+{"job_id": "job_F", "attempt": 4, "status": "failed", "timestamp": "2024-01-15T07:30:00"}

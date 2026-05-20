@@ -1,0 +1,18 @@
+initial_state: start
+states:
+  start:
+    allowed_transitions:
+      - processing
+  processing:
+    allowed_transitions:
+      - reviewing
+      - failed
+  reviewing:
+    allowed_transitions:
+      - completed
+      - processing
+  completed:
+    allowed_transitions: []
+  failed:
+    allowed_transitions:
+      - start

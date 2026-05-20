@@ -1,0 +1,16 @@
+patient_id,value,unit,in_range
+P001,5.2,mmol/L,True
+P002,110.5,mg/dL,True
+P003,3.5,mmol/L,True
+P004,141.8,mg/dL,False
+P005,6.8,mmol/L,True
+P006,70.2,mg/dL,True
+P007,8.1,mmol/L,False
+P008,54.9,mg/dL,False
+P009,2.9,mmol/L,True
+P010,186.5,mg/dL,False
+P011,7.8,mmol/L,True
+P012,39.8,qmg/dL,True
+P013,4.1,mmol/L,True
+P014,223.0,mg/dL,False
+P015,6.0,mmol/L,True

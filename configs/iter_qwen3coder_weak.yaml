@@ -1,0 +1,50 @@
+# Weak Student Run: qwen3-coder-plus via DMXAPI
+# 产出: broken skills with inflation/drift (作 RepairGate input)
+# 修复: 改用 NoInstallQwenCode (Qwen CLI) 代替 NoInstallCodex
+#       Qwen CLI 源码明确支持 OPENAI_BASE_URL (qwen_code.py:41),
+#       Codex CLI 硬编码 OpenAI Responses API 端点
+
+job_name: iter-weak-qwen3coder-plus-v2
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallQwenCode
+    model_name: openai/qwen3-coder-plus
+    env:
+      OPENAI_API_KEY: <your-dmxapi-key>
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+      OPENAI_API_BASE: ${OPENAI_BASE_URL}
+    kwargs:
+      base_url: ${OPENAI_BASE_URL}
+      api_key: <your-dmxapi-key>
+
+environment:
+  allow_internet: true
+  force_build: false    # images are mostly built from batch2
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 2
+  quiet: false
+
+datasets:
+  - path: test_tasks/Compensation-Scenario-Modeling
+  - path: test_tasks/Cross-Format-Data-Reconciliation
+  - path: test_tasks/DMAIC-Quality-Analysis
+  - path: test_tasks/Distribution-Center-Auditing
+  - path: test_tasks/Document-Fraud-Detection
+  - path: test_tasks/Embedded-Data-Repair
+  - path: test_tasks/Financial-Statement-Rolling
+  - path: test_tasks/HWPX-Document-Automation
+  - path: test_tasks/Healthcare-Cost-Benefit-Analysis
+  - path: test_tasks/Industry-Correlation-Analysis
+  - path: test_tasks/Inventory-&-Finance-Integration
+  - path: test_tasks/Medical-Data-Standardization
+  - path: test_tasks/OCR-Data-Extraction
+  - path: test_tasks/Operational-Recovery-Planning
+  - path: test_tasks/PPT-Formatting-Optimization
+  - path: test_tasks/Production-Capacity-Planning
+  - path: test_tasks/SEC-13F-Financial-Analysis
+  - path: test_tasks/Sales-Pivot-Analysis
+  - path: test_tasks/Supply-Chain-Replenishment
+  - path: test_tasks/Weighted-Risk-Assessment

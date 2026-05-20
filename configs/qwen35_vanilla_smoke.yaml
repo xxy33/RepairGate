@@ -1,0 +1,36 @@
+# Qwen3.5-9B (local vLLM) smoke test on 1 SkillFlow family
+# Vanilla (no skill evolution) — to confirm agent harness + container + verifier works
+#
+# Prereq: vLLM serving Qwen3.5-9B at http://localhost:8000
+#
+# Run:
+#   cd /path/to/SkillFlow
+#   PYTHONPATH=. python family_job_runner.py --config configs/qwen35_vanilla_smoke.yaml
+
+job_name: qwen35-vanilla-smoke
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.litellm_agent:LiteLLMAgent
+    model_name: openai/model/Qwen3.5-9B
+    env:
+      OPENAI_API_KEY: EMPTY
+      OPENAI_API_BASE: http://host.docker.internal:8000/v1
+    kwargs:
+      api_base: http://localhost:8000/v1
+      api_key: EMPTY
+      max_steps: 25
+      max_response_tokens: 2048
+      temperature: 0.6
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 1
+  quiet: false
+
+datasets:
+  - path: test_tasks/Cross-Format-Data-Reconciliation

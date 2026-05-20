@@ -1,0 +1,195 @@
+{
+  "family_pass": {
+    "Cross-Format-Data-Reconciliation": {
+      "pass": 8,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "DMAIC-Quality-Analysis": {
+      "pass": 0,
+      "total": 9,
+      "domain": "Operations"
+    },
+    "Distribution-Center-Auditing": {
+      "pass": 7,
+      "total": 8,
+      "domain": "Governance"
+    },
+    "Embedded-Data-Repair": {
+      "pass": 5,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "PPT-Formatting-Optimization": {
+      "pass": 0,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "Weighted-Risk-Assessment": {
+      "pass": 0,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "SEC-13F-Financial-Analysis": {
+      "pass": 2,
+      "total": 8,
+      "domain": "Finance"
+    },
+    "Healthcare-Cost-Benefit-Analysis": {
+      "pass": 1,
+      "total": 9,
+      "domain": "Healthcare"
+    },
+    "HWPX-Document-Automation": {
+      "pass": 7,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "Document-Fraud-Detection": {
+      "pass": 8,
+      "total": 8,
+      "domain": "Governance"
+    },
+    "Supply-Chain-Replenishment": {
+      "pass": 8,
+      "total": 9,
+      "domain": "Operations"
+    },
+    "Sales-Pivot-Analysis": {
+      "pass": 0,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "OCR-Data-Extraction": {
+      "pass": 7,
+      "total": 8,
+      "domain": "DataIntel"
+    },
+    "Inventory-&-Finance-Integration": {
+      "pass": 5,
+      "total": 8,
+      "domain": "Operations"
+    },
+    "Financial-Statement-Rolling": {
+      "pass": 0,
+      "total": 9,
+      "domain": "Finance"
+    },
+    "Production-Capacity-Planning": {
+      "pass": 8,
+      "total": 9,
+      "domain": "Operations"
+    },
+    "Industry-Correlation-Analysis": {
+      "pass": 8,
+      "total": 8,
+      "domain": "Finance"
+    },
+    "Operational-Recovery-Planning": {
+      "pass": 6,
+      "total": 8,
+      "domain": "Operations"
+    },
+    "Compensation-Scenario-Modeling": {
+      "pass": 0,
+      "total": 8,
+      "domain": "Governance"
+    },
+    "Medical-Data-Standardization": {
+      "pass": 2,
+      "total": 9,
+      "domain": "Healthcare"
+    }
+  },
+  "domain_pass": {
+    "DataIntel": {
+      "pass": 27,
+      "total": 56
+    },
+    "Operations": {
+      "pass": 27,
+      "total": 43
+    },
+    "Governance": {
+      "pass": 15,
+      "total": 24
+    },
+    "Finance": {
+      "pass": 10,
+      "total": 25
+    },
+    "Healthcare": {
+      "pass": 3,
+      "total": 18
+    }
+  },
+  "overall": {
+    "pass": 82,
+    "total": 166
+  },
+  "drift_instances": 10,
+  "drift_families": 6,
+  "drift_skills": 6,
+  "drift_details": [
+    {
+      "family": "Distribution-Center-Auditing",
+      "task": "harbor_returns_disposition_audit",
+      "skill": "excel-word-reporting",
+      "delta": -1.0
+    },
+    {
+      "family": "Embedded-Data-Repair",
+      "task": "fx-cross-rate-inverse-fix",
+      "skill": "edit-embedded-excel-in-pptx",
+      "delta": -1.0
+    },
+    {
+      "family": "Embedded-Data-Repair",
+      "task": "catalyst-balance-matrix-sync",
+      "skill": "edit-embedded-excel-in-pptx",
+      "delta": -1.0
+    },
+    {
+      "family": "HWPX-Document-Automation",
+      "task": "hwpx-safety-audit-brief",
+      "skill": "hwpx-editing",
+      "delta": -1.0
+    },
+    {
+      "family": "OCR-Data-Extraction",
+      "task": "task_family_construction_measure",
+      "skill": "image-to-excel-extraction",
+      "delta": -1.0
+    },
+    {
+      "family": "Inventory-&-Finance-Integration",
+      "task": "new_task_9_datacenter_capacity_r",
+      "skill": "excel-processing",
+      "delta": -1.0
+    },
+    {
+      "family": "Inventory-&-Finance-Integration",
+      "task": "new_task_10_transit_subsidy_roll",
+      "skill": "excel-processing",
+      "delta": -1.0
+    },
+    {
+      "family": "Inventory-&-Finance-Integration",
+      "task": "new_task_11_media_rights_rollfor",
+      "skill": "excel-processing",
+      "delta": -1.0
+    },
+    {
+      "family": "Operational-Recovery-Planning",
+      "task": "harbor_wh_recovery_02",
+      "skill": "production-scheduling",
+      "delta": -1.0
+    },
+    {
+      "family": "Operational-Recovery-Planning",
+      "task": "harbor_ag_recovery_03",
+      "skill": "production-scheduling",
+      "delta": -1.0
+    }
+  ]
+}

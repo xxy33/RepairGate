@@ -1,0 +1,25 @@
+# Smoke test: vanilla Sonnet 4.6 on 1 family of auxiliary corpus.
+# Goal: verify Docker build + SkillFlow runner + API key all work end-to-end
+# on a small subset (7 tasks of tabular-cleaning).
+
+job_name: smoke-sonnet46-tabular
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-sonnet-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 2
+  quiet: false
+
+datasets:
+  - path: test_tasks_auxiliary/tabular-cleaning

@@ -1,0 +1,37 @@
+# Qwen3.5-9B vanilla — re-run the 9 missing families with force_build
+# vLLM remote at host.docker.internal:8000 (host: localhost:8000)
+job_name: qwen35-vanilla-missing9
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.litellm_agent:LiteLLMAgent
+    model_name: openai/model/Qwen3.5-9B
+    env:
+      OPENAI_API_KEY: EMPTY
+      OPENAI_API_BASE: http://host.docker.internal:8000/v1
+    kwargs:
+      api_base: http://localhost:8000/v1
+      api_key: EMPTY
+      max_steps: 30
+      max_response_tokens: 2048
+      temperature: 0.6
+
+environment:
+  allow_internet: true
+  force_build: true
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 3
+  quiet: false
+
+datasets:
+  - path: test_tasks/Inventory-&-Finance-Integration
+  - path: test_tasks/OCR-Data-Extraction
+  - path: test_tasks/Operational-Recovery-Planning
+  - path: test_tasks/PPT-Formatting-Optimization
+  - path: test_tasks/Production-Capacity-Planning
+  - path: test_tasks/SEC-13F-Financial-Analysis
+  - path: test_tasks/Sales-Pivot-Analysis
+  - path: test_tasks/Supply-Chain-Replenishment
+  - path: test_tasks/Weighted-Risk-Assessment

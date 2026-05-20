@@ -1,0 +1,7 @@
+stop_id,label,pickup_order
+0,Depot,0
+1,Warehouse A,2
+2,Customer X,3
+3,Supplier B,1
+4,Customer Y,0
+5,Customer Z,0

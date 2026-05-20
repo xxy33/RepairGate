@@ -1,0 +1,29 @@
+# Iterative 流程测试：Claude Opus 4.5 teacher 在 Medical family (9 tasks)
+# 目的: 验证 iterative_shared_skills_runner 全流程 (skill 演化 + patch)
+# 预估成本: $3-8, 时间: 45-90 分钟
+# 运行:
+#   env -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_EXECPATH -u CLAUDECODE \
+#     ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY}" \
+#     uv run python iterative_shared_skills_runner.py --config configs/iter_test_medical.yaml
+
+job_name: iter-test-medical-opus
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-opus-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 1  # 串行执行以便观察 skill 演化
+  quiet: false
+
+datasets:
+  - path: test_tasks/Medical-Data-Standardization

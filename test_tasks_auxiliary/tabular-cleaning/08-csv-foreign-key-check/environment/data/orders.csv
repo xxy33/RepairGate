@@ -1,0 +1,11 @@
+order_id,customer_id,amount,status
+1,101,50.00,shipped
+2,102,120.50,pending
+3,105,33.00,shipped
+4,101,89.99,shipped
+5,999,200.00,pending
+6,103,45.00,cancelled
+7,104,60.00,shipped
+8,888,15.00,pending
+9,102,300.00,shipped
+10,106,99.99,pending

@@ -1,0 +1,48 @@
+# Opus 4.5 vanilla — no skill evolution, full 20-family benchmark
+# Pairs with iter-opus45-batch1+2 (which gave 82/168 = 48.81% iter)
+# This fills the missing Vanilla/Opus row in paper Table 1.
+#
+# Run:
+#   cd /path/to/repairgate
+#   uv run python family_job_runner.py --config configs/vanilla_opus45_full.yaml
+
+job_name: vanilla-opus45-full
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-opus-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: true   # 确保所有 family 的 image 都现场 build (post-cache-loss)
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 2
+  quiet: false
+
+datasets:
+  - path: test_tasks/Compensation-Scenario-Modeling
+  - path: test_tasks/Cross-Format-Data-Reconciliation
+  - path: test_tasks/DMAIC-Quality-Analysis
+  - path: test_tasks/Distribution-Center-Auditing
+  - path: test_tasks/Document-Fraud-Detection
+  - path: test_tasks/Embedded-Data-Repair
+  - path: test_tasks/Financial-Statement-Rolling
+  - path: test_tasks/HWPX-Document-Automation
+  - path: test_tasks/Healthcare-Cost-Benefit-Analysis
+  - path: test_tasks/Industry-Correlation-Analysis
+  - path: test_tasks/Inventory-&-Finance-Integration
+  - path: test_tasks/Medical-Data-Standardization
+  - path: test_tasks/OCR-Data-Extraction
+  - path: test_tasks/Operational-Recovery-Planning
+  - path: test_tasks/PPT-Formatting-Optimization
+  - path: test_tasks/Production-Capacity-Planning
+  - path: test_tasks/SEC-13F-Financial-Analysis
+  - path: test_tasks/Sales-Pivot-Analysis
+  - path: test_tasks/Supply-Chain-Replenishment
+  - path: test_tasks/Weighted-Risk-Assessment

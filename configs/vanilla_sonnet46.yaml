@@ -1,0 +1,31 @@
+# Phase 2 companion: Sonnet 4.6 vanilla (no skill library) on the auxiliary corpus.
+# Provides the R_t^empty side of the counterfactual pairs used by Phase 3.
+#
+# Run:
+#   export ANTHROPIC_API_KEY=...
+#   uv run python family_job_runner.py --config configs/vanilla_sonnet46.yaml
+
+job_name: vanilla-sonnet46
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-sonnet-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 4
+  quiet: false
+
+datasets:
+  - path: test_tasks_auxiliary/tabular-cleaning
+  - path: test_tasks_auxiliary/document-transformation
+  - path: test_tasks_auxiliary/stateful-operations
+  - path: test_tasks_auxiliary/synthetic-finance

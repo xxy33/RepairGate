@@ -1,0 +1,5 @@
+Patient name: John Doe, age 45, admitted on 2024-01-15.
+taxpayer ID: 123-45-6789 issued by IRS office in 2019.
+Contact number: 555-867-5309 (home line).
+Email alice@example.com and account ACC-00987 registered.
+This line has no sensitive information and should remain unchanged.

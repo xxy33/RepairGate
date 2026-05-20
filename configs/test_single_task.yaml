@@ -1,0 +1,27 @@
+# 最小测试：只跑 1 个最简单的 task
+# 用途：验证整条链路（Docker + Claude Code + API + Verifier）打通
+# 成本：单任务 ~$0.5-1
+
+job_name: test-single-task
+
+agents:
+  - import_path: libs.harbor_noinstall_agents.agents:NoInstallClaudeCode
+    model_name: anthropic/claude-opus-4-5
+    env:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    kwargs: {}
+
+environment:
+  allow_internet: true
+  force_build: false
+  delete: false
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 1
+  quiet: false
+
+datasets:
+  # 临时目录,只含 1 个 task (electrolyte-rounding-harmonization)
+  # runner 期望 dataset path 是个 family 目录,包含多个 task 子目录
+  - path: /tmp/skillflow_test_task
